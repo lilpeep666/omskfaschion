@@ -1,0 +1,26 @@
+ПОДКЛЮЧЕНИЕ ЗАЯВОК ОМСКРЕМОНТ К TELEGRAM (БЕСПЛАТНЫЙ ТАРИФ)
+
+В архив добавлен telegram-worker.js — backend для Cloudflare Workers.
+Токен Telegram НЕ хранится в HTML/JS и НЕ должен попадать в GitHub.
+
+1. Создай аккаунт Cloudflare и открой Workers & Pages.
+2. Создай Worker (Hello World), открой Edit code и замени код на содержимое telegram-worker.js.
+3. В Settings → Variables and Secrets добавь:
+   TELEGRAM_BOT_TOKEN — новый токен от BotFather (Secret).
+   TELEGRAM_CHAT_ID — твой Telegram chat_id (обычная переменная).
+   SITE_ORIGIN — полный адрес опубликованного сайта, например https://username.github.io
+4. Нажми Deploy и скопируй адрес Worker вида https://имя.workers.dev.
+5. В index.html найди:
+   const TELEGRAM_WORKER_URL = 'https://YOUR-WORKER.workers.dev';
+   и замени адрес на свой Worker URL.
+6. Загрузи обновлённый index.html в GitHub и дождись публикации.
+
+ПОЛУЧЕНИЕ TELEGRAM_CHAT_ID:
+- Открой своего бота в Telegram и отправь ему /start.
+- После того как токен будет добавлен в Secret Cloudflare, можно получить chat_id через Telegram getUpdates.
+- Никогда не публикуй токен в GitHub, HTML, JavaScript или переписке.
+
+ВАЖНО:
+- Cloudflare Workers имеет бесплатный тариф с лимитами; для небольшого числа заявок обычно достаточно.
+- Для безопасности SITE_ORIGIN укажи точный origin сайта, без завершающего слеша.
+- Пока TELEGRAM_WORKER_URL не заменён и переменные Cloudflare не настроены, отправка заявок не заработает.
